@@ -48,11 +48,14 @@ def test_lookup_preserves_playbook_results(monkeypatch, results, status_code, bo
 
     assert action(LookupMacParams(mac=mac)) is expected_status
     (result,) = results
-    assert result.get_param() == {"mac": mac}
     assert result.get_data() == ([{"vendor": expected_vendor}] if expected_vendor is not None else [])
-    assert result.get_summary() == {"vendor_found": expected_vendor is not None}
     if expected_status:
+        assert result.get_param() == {"mac": mac}
+        assert result.get_summary() == {"vendor_found": expected_vendor is not None}
         assert result.get_message() == f"Vendor found: {expected_vendor is not None}"
+    else:
+        assert result.get_summary() == {}
+        assert result.get_message().startswith("Action failure in lookup mac: MAC Vendors returned ")
 
 
 def test_lookup_accepts_mixed_mac_separators(monkeypatch, results):
@@ -82,9 +85,8 @@ def test_lookup_rejects_malformed_mac(monkeypatch, results, mac):
 
     assert action(LookupMacParams(mac=mac)) is False
     (result,) = results
-    assert result.get_param() == {"mac": mac}
-    assert result.get_summary() == {"vendor_found": False}
-    assert result.get_message() == "Invalid MAC address or prefix."
+    assert result.get_summary() == {}
+    assert result.get_message() == "Action failure in lookup mac: Invalid MAC address or prefix."
 
 
 @pytest.mark.parametrize("body, expected", [("VMware, Inc.", True), ("Vendor Not Found", False)])

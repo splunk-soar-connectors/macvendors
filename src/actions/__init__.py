@@ -14,7 +14,7 @@
 
 from soar_sdk.app import App
 
-from .lookup_mac import LookupMacOutput, LookupMacSummary, lookup_mac
+from .lookup_mac import LookupMacSummary, lookup_mac
 
 
 def register_actions(app: App) -> None:
@@ -24,6 +24,5 @@ def register_actions(app: App) -> None:
         action_type="investigate",
         read_only=True,
         render_as="table",
-        output_class=LookupMacOutput,
         summary_type=LookupMacSummary,
     )

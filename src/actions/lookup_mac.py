@@ -12,8 +12,7 @@
 # and limitations under the License.
 
 from soar_sdk.abstract import SOARClient
-from soar_sdk.action_results import ActionOutput, ActionResult, OutputField
-from soar_sdk.exceptions import ActionFailure
+from soar_sdk.action_results import ActionOutput, OutputField
 from soar_sdk.params import Param, Params
 
 from ..client import get_vendor
@@ -31,14 +30,8 @@ class LookupMacSummary(ActionOutput):
     vendor_found: bool
 
 
-def lookup_mac(params: LookupMacParams, soar: SOARClient[LookupMacSummary]):
-    try:
-        vendor = get_vendor(params.mac)
-    except ActionFailure as exc:
-        # Preserve the legacy parameter and summary datapaths on failed lookups.
-        result = ActionResult(status=False, message=exc.message, param=params.model_dump())
-        result.set_summary(LookupMacSummary(vendor_found=False).model_dump())
-        return result
+def lookup_mac(params: LookupMacParams, soar: SOARClient[LookupMacSummary]) -> list[LookupMacOutput]:
+    vendor = get_vendor(params.mac)
 
     vendor_found = vendor is not None
     soar.set_summary(LookupMacSummary(vendor_found=vendor_found))
