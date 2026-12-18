@@ -6,10 +6,7 @@ license = "Copyright (c) 2018-2026 Splunk Inc."
 requires-python = ">=3.13, !=3.14.*, <3.16"
 authors = [
 ]
-dependencies = [
-    "httpx2>=2.16.2,<3",
-    "splunk-soar-sdk==10.1.1",
-]
+dependencies = ["splunk-soar-sdk==10.1.1"]
 
 [tool.soar.app]
 main_module = "src.app:app"

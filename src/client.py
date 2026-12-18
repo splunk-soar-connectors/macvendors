@@ -14,6 +14,7 @@
 import re
 from urllib.parse import quote
 
+import httpx2
 from soar_sdk.exceptions import ActionFailure
 
 
@@ -28,8 +29,6 @@ _MAC_ADDRESS = re.compile(
 
 def get_vendor(mac: str) -> str | None:
     """Look up a MAC address through the anonymous plain-text endpoint."""
-    import httpx2
-
     mac = mac.strip()
     if not _MAC_ADDRESS.fullmatch(mac):
         raise ActionFailure("Invalid MAC address or prefix.")

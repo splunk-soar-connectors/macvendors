@@ -590,7 +590,6 @@ name = "macvendors"
 version = "2.1.12"
 source = { virtual = "." }
 dependencies = [
-    { name = "httpx2", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "splunk-soar-sdk", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
 ]
 
@@ -608,10 +607,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "httpx2", specifier = ">=2.16.2,<3" },
-    { name = "splunk-soar-sdk", specifier = "==10.1.1" },
-]
+requires-dist = [{ name = "splunk-soar-sdk", specifier = "==10.1.1" }]
 
 [package.metadata.requires-dev]
 dev = [
