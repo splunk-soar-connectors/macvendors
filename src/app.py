@@ -12,10 +12,10 @@
 # and limitations under the License.
 
 from soar_sdk.app import App
-from soar_sdk.exceptions import ActionFailure
 
-from .actions.lookup_mac import LookupMacOutput, LookupMacSummary, lookup_mac
-from .client import get_vendor
+from .actions import register_actions
+from .asset import Asset
+from .test_connectivity import run_test_connectivity
 
 
 app = App(
@@ -28,25 +28,12 @@ app = App(
     publisher="Splunk",
     appid="4df6f326-2c0b-455a-b7ec-947ede4f92b8",
     fips_compliant=True,
+    asset_cls=Asset,
 )
 
 
-@app.test_connectivity()
-def test_connectivity() -> None:
-    """Validate the asset configuration for connectivity."""
-    if get_vendor("00:0C:29:BB:47:4D") is None:
-        raise ActionFailure("The connectivity test address returned no vendor.")
-
-
-app.register_action(
-    lookup_mac,
-    description="Query the Mac Vendor based on the OUI",
-    action_type="investigate",
-    read_only=True,
-    render_as="table",
-    output_class=LookupMacOutput,
-    summary_type=LookupMacSummary,
-)
+app.test_connectivity()(run_test_connectivity)
+register_actions(app)
 
 
 if __name__ == "__main__":
