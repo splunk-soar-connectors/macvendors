@@ -75,6 +75,8 @@ repos:
         language: python
         additional_dependencies: ["local-hooks"]
       - id: notice-file
+        # Keep license file selection stable when a wheel includes several license files.
+        entry: env PYTHONHASHSEED=0 generate-notice
         language: python
         additional_dependencies: ["local-hooks"]
         args: ['.']
