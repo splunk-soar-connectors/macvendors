@@ -4,21 +4,23 @@ Publisher: Splunk <br>
 Connector Version: 2.1.12 <br>
 Product Vendor: MAC Vendors <br>
 Product Name: MAC Vendors <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 Integrates with the MAC Vendors service to implement investigative actions
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity <br>
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity. <br>
 [lookup mac](#action-lookup-mac) - Query the Mac Vendor based on the OUI
 
 ## action: 'test connectivity'
 
-Validate the asset configuration for connectivity
+Validate the asset configuration for connectivity.
 
 Type: **test** <br>
 Read only: **True**
+
+Basic test for app.
 
 #### Action Parameters
 
@@ -26,7 +28,12 @@ No parameters are required for this action
 
 #### Action Output
 
-No Output
+DATA PATH | TYPE | CONTAINS | EXAMPLE VALUES
+--------- | ---- | -------- | --------------
+action_result.status | string | | success failure |
+action_result.message | string | | |
+summary.total_objects | numeric | | 1 |
+summary.total_objects_successful | numeric | | 1 |
 
 ## action: 'lookup mac'
 
@@ -45,10 +52,10 @@ PARAMETER | REQUIRED | DESCRIPTION | TYPE | CONTAINS
 
 DATA PATH | TYPE | CONTAINS | EXAMPLE VALUES
 --------- | ---- | -------- | --------------
-action_result.parameter.mac | string | `mac address` | d0:a6:37:aa:bb:cc |
+action_result.status | string | | success failure |
+action_result.message | string | | |
+action_result.parameter.mac | string | `mac address` | |
 action_result.data.\*.vendor | string | | Apple, Inc. |
-action_result.status | string | | success failed |
-action_result.message | string | | Vendor found: True |
 action_result.summary.vendor_found | boolean | | True False |
 summary.total_objects | numeric | | 1 |
 summary.total_objects_successful | numeric | | 1 |
