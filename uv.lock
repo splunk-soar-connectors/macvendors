@@ -546,7 +546,7 @@ name = "librt"
 version = "0.17.0"
 source = { registry = "https://pypi.python.org/simple" }
 dependencies = [
-    { name = "mypy-extensions", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "mypy-extensions", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin') or (python_full_version < '3.14' and platform_machine == 'arm64' and platform_python_implementation == 'PyPy' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin') or (python_full_version < '3.14' and platform_machine == 'x86_64' and platform_python_implementation == 'PyPy' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and platform_python_implementation != 'PyPy' and sys_platform == 'linux') or (python_full_version < '3.14' and platform_machine == 'aarch64' and platform_python_implementation == 'PyPy' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and platform_python_implementation != 'PyPy' and sys_platform == 'linux') or (python_full_version < '3.14' and platform_machine == 'x86_64' and platform_python_implementation == 'PyPy' and sys_platform == 'linux')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz", hash = "sha256:fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b", size = 240190, upload-time = "2026-11-19T14:10:49.327Z" }
 wheels = [
@@ -610,7 +610,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx2", specifier = ">=2.16.2,<3" },
-    { name = "splunk-soar-sdk", specifier = "==9.0.1" },
+    { name = "splunk-soar-sdk", specifier = "==10.1.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -1185,7 +1185,7 @@ wheels = [
 
 [[package]]
 name = "splunk-soar-sdk"
-version = "9.0.1"
+version = "10.1.1"
 source = { registry = "https://pypi.python.org/simple" }
 dependencies = [
     { name = "anyio", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
@@ -1217,9 +1217,9 @@ dependencies = [
     { name = "typer", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "urllib3", marker = "(python_full_version != '3.14.*' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version != '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version != '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b1/80/1f71bf73ae4fadda84aed37d7f028741f640bc01c8e4e6d3dcf25ad8780c/splunk_soar_sdk-9.0.1.tar.gz", hash = "sha256:ad91e9305874e74175418d9e7edf2f96292353c0e48cd0c5bb07c097ee6b388c", size = 1129199, upload-time = "2026-12-03T00:43:29.229Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0b/48/a981c6cb3af60abc00fbd819473a173b78cfa1a8ddcebd388b934a2362f6/splunk_soar_sdk-10.1.1.tar.gz", hash = "sha256:60dbdb6766aac3e5a39ca40c5cb635806a66d14105511266fc508f015b72141f", size = 1172004, upload-time = "2026-12-15T20:51:30.581Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/00/bf02a293433e2dc2408589bd32bf052d29c7066d2f580ffb1c253fdb9eac/splunk_soar_sdk-9.0.1-py3-none-any.whl", hash = "sha256:a5583cd760623180dec95332f5088cedd90ec00cb684bdf0204238b411f65776", size = 261577, upload-time = "2026-12-03T00:43:27.719Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/d5/e7073815c02811589e8b4d1a328cd3893f58a9ecc98f4b5b6948d90e032b/splunk_soar_sdk-10.1.1-py3-none-any.whl", hash = "sha256:68da2e1d70b34392a9785052786c1e6f73f5d6e0ea621e3cb522cca760563f70", size = 272838, upload-time = "2026-12-15T20:51:29.345Z" },
 ]
 
 [[package]]

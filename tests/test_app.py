@@ -55,6 +55,23 @@ def test_lookup_preserves_playbook_results(monkeypatch, results, status_code, bo
         assert result.get_message() == f"Vendor found: {expected_vendor is not None}"
 
 
+def test_lookup_accepts_mixed_mac_separators(monkeypatch, results):
+    mac = "00:0C-29:BB-47:4D"
+
+    def get(url, *, timeout):
+        assert url == f"https://api.macvendors.com/{mac}"
+        return httpx2.Response(200, text="VMware, Inc.")
+
+    monkeypatch.setattr(httpx2, "get", get)
+    action = app.actions_manager.get_action("lookup_mac")
+
+    assert action(LookupMacParams(mac=mac)) is True
+    (result,) = results
+    assert result.get_param() == {"mac": mac}
+    assert result.get_data() == [{"vendor": "VMware, Inc."}]
+    assert result.get_summary() == {"vendor_found": True}
+
+
 @pytest.mark.parametrize("mac", ["00:0C:::__29:BB:47:4D", "00000:0C:29:BB:47:4D", "00:@#$%##%0C:29:BB:47:4D"])
 def test_lookup_rejects_malformed_mac(monkeypatch, results, mac):
     def get(*args, **kwargs):

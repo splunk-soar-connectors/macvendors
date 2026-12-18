@@ -20,8 +20,7 @@ from soar_sdk.exceptions import ActionFailure
 _API_URL = "https://api.macvendors.com"
 _MAC_ADDRESS = re.compile(
     r"[0-9a-f]{6,16}"
-    r"|(?:[0-9a-f]{2}:){2,7}[0-9a-f]{1,2}"
-    r"|(?:[0-9a-f]{2}-){2,7}[0-9a-f]{1,2}"
+    r"|(?:[0-9a-f]{2}[:-]){2,7}[0-9a-f]{1,2}"
     r"|(?:[0-9a-f]{4}\.){1,3}[0-9a-f]{2,4}",
     re.IGNORECASE,
 )
