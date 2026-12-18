@@ -1,5 +1,6 @@
 **Unreleased**
 
-* Migrated MAC Vendors to the Splunk SOAR SDK. Existing playbooks can use the same action names and IDs, MAC input, vendor output, and boolean `vendor_found` summary. The generated manifest raises the minimum SOAR version from 5.1.0 to 7.0.0 and declares Python 3.13 and 3.15 support in place of 3.9 and 3.13.
-* The SDK generates the manifest and table metadata from the action models. The output datapath order changed, the example values for the MAC parameter and action message are no longer listed, and the status example now says `failure` where it previously said `failed`. The runtime failure status is still `failed`. The SDK adds standard status, message, and count datapaths to `test connectivity` and reports successful checks as `Test connectivity successful`.
-* The `mac` input uses SOAR's existing MAC address validation. Supply a complete address with colon or hyphen separators. Unexpected or empty responses from the vendor fail the action. HTTP errors such as 404 and 429 continue to fail the action and now report the HTTP status code without the upstream response body.
+* Converted the app to use the Splunk SOAR SDK.
+* Requires Splunk SOAR 7.0.0 or later. Supports Python 3.13 and 3.15. Python 3.9 support was removed.
+* Test connectivity now requires a vendor match and reports `Test connectivity successful` on success.
+* Empty or unexpected vendor responses now fail. HTTP error messages report the status code and omit the vendor response body.
