@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from macvendors_consts import *
+import macvendors_consts as consts
 
 
 class RetVal(tuple):
@@ -49,8 +49,8 @@ class MacVendorsConnector(BaseConnector):
         :return: error message
         """
 
-        err_code = ERR_CODE_MSG
-        err_msg = ERR_MSG_UNAVAILABLE
+        err_code = consts.ERR_CODE_MSG
+        err_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
             if e.args:
@@ -58,16 +58,16 @@ class MacVendorsConnector(BaseConnector):
                     err_code = e.args[0]
                     err_msg = e.args[1]
                 elif len(e.args) == 1:
-                    err_code = ERR_CODE_MSG
+                    err_code = consts.ERR_CODE_MSG
                     err_msg = e.args[0]
             else:
-                err_code = ERR_CODE_MSG
-                err_msg = ERR_MSG_UNAVAILABLE
+                err_code = consts.ERR_CODE_MSG
+                err_msg = consts.ERR_MSG_UNAVAILABLE
         except:
-            err_code = ERR_CODE_MSG
-            err_msg = ERR_MSG_UNAVAILABLE
+            err_code = consts.ERR_CODE_MSG
+            err_msg = consts.ERR_MSG_UNAVAILABLE
 
-        if err_code in ERR_CODE_MSG:
+        if err_code in consts.ERR_CODE_MSG:
             error_text = f"Error Message: {err_msg}"
         else:
             error_text = f"Error Code: {err_code}. Error Message: {err_msg}"
@@ -171,7 +171,7 @@ class MacVendorsConnector(BaseConnector):
         url = f"{self._base_url}{endpoint}"
 
         try:
-            r = requests.get(url, timeout=DEFAULT_REQUEST_TIMEOUT)
+            r = requests.get(url, timeout=consts.DEFAULT_REQUEST_TIMEOUT)
         except Exception as ex:
             error_message = self._get_error_message_from_exception(ex)
             return RetVal(
@@ -289,7 +289,7 @@ if __name__ == "__main__":
         try:
             print("Accessing the Login page")
             login_url = BaseConnector._get_phantom_base_url() + "login"
-            r = requests.get(login_url, verify=verify, timeout=DEFAULT_REQUEST_TIMEOUT)
+            r = requests.get(login_url, verify=verify, timeout=consts.DEFAULT_REQUEST_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -307,7 +307,7 @@ if __name__ == "__main__":
                 verify=verify,
                 data=data,
                 headers=headers,
-                timeout=DEFAULT_REQUEST_TIMEOUT,
+                timeout=consts.DEFAULT_REQUEST_TIMEOUT,
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
