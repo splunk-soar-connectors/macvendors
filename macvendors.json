@@ -14,9 +14,9 @@
     "utctime_updated": "2026-07-20T18:31:24.479008Z",
     "package_name": "phantom_macvendors",
     "main_module": "macvendors_connector.py",
-    "min_phantom_version": "5.1.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "latest_tested_versions": [
         "MAC Vendors Cloud, 2012 on 09/13/2021"
     ],
@@ -117,9 +117,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

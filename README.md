@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 2.1.12 <br>
 Product Vendor: MAC Vendors <br>
 Product Name: MAC Vendors <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 Integrates with the MAC Vendors service to implement investigative actions
 
