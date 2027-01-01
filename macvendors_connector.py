@@ -63,7 +63,7 @@ class MacVendorsConnector(BaseConnector):
             else:
                 err_code = consts.ERR_CODE_MSG
                 err_msg = consts.ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             err_code = consts.ERR_CODE_MSG
             err_msg = consts.ERR_MSG_UNAVAILABLE
 
